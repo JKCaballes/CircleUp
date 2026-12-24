@@ -9,7 +9,7 @@ drop policy if exists "CircleUp call channel participants can receive" on realti
 create policy "CircleUp call channel participants can receive"
 on realtime.messages for select to authenticated
 using (
-  extension = 'broadcast'
+  extension in ('broadcast', 'presence')
   and (
     realtime.topic() = 'call:user:' || (select auth.uid())::text
     or (
@@ -47,7 +47,7 @@ drop policy if exists "CircleUp call participants can send" on realtime.messages
 create policy "CircleUp call participants can send"
 on realtime.messages for insert to authenticated
 with check (
-  extension = 'broadcast'
+  extension in ('broadcast', 'presence')
   and (
     (
       realtime.topic() = 'call:user:' || split_part(realtime.topic(), ':', 3)
