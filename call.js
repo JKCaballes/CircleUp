@@ -2,7 +2,7 @@
 const STUN=[{urls:"stun:stun.l.google.com:19302"}];
 const S={user:null,inbox:null,room:null,call:null,local:null,peers:new Map(),ring:null,screen:null,cameraTrack:null,facingMode:"user"};
 const $=id=>document.getElementById(id);
-window.CircleUpCalls=window.CircleUpCalls||{
+window.CircleUpCalls={
  end:()=>end(true),
  startDirect:async(peerId,mode)=>{
   const client=supa();
